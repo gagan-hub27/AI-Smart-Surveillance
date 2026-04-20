@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Surveillance</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+body {
+    text-align: center;
+    background: #0f172a;
+    color: white;
+    font-family: Arial;
+}
+
+.video-container {
+    position: relative;
+    display: inline-block;
+    border: 3px solid #22c55e;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0,255,0,0.3);
+}
+
+#video {
+    width: 640px;
+    height: 480px;
+}
+
+#live {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: red;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 14px;
+    display: none;
+}
+
+/* 🚨 ALERT BOX */
+#alertBox {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: red;
+    padding: 15px 25px;
+    border-radius: 10px;
+    font-size: 18px;
+    display: none;
+    box-shadow: 0 0 20px red;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0.4; }
+}
+
+.controls button {
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 6px;
+    background: #22c55e;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.controls button:hover {
+    background: #16a34a;
+}
+
+.links a {
+    margin: 10px;
+    display: inline-block;
+    color: #38bdf8;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🔍 Smart Surveillance System</h1>
+
+<div class="video-container">
+    <div id="live">🔴 LIVE</div>
+    <img id="video">
+</div>
+
+<br>
+
+<div class="controls">
+    <button onclick="start()">▶ Start</button>
+    <button onclick="stop()">⏹ Stop</button>
+    <button onclick="capture()">📸 Capture</button>
+</div>
+
+<!-- 🚨 ALERT UI -->
+<div id="alertBox">🚨 Criminal Detected!</div>
+
+<br>
+
+<div class="links">
+    <a href="/dashboard">📊 Dashboard</a>
+    <a href="/analytics">📈 Analytics</a>
+    <a href="/upload">➕ Add Face</a>
+    <a href="/logout">🚪 Logout</a>
+</div>
+
+<script>
+
+let lastAlert = "";
+
+// ✅ SUCCESS MESSAGE
+if(window.location.search.includes("success")){
+    alert("✅ Face Added Successfully!");
+}
+
+function start(){
+ fetch('/start')
+ .then(()=>{
+   document.getElementById("video").src = "/video?" + new Date().getTime();
+   document.getElementById("live").style.display = "block";
+ })
+}
+
+function stop(){
+ fetch('/stop')
+ .then(()=>{
+   document.getElementById("video").src = "";
+   document.getElementById("live").style.display = "none";
+   document.getElementById("alertBox").style.display = "none";
+ })
+}
+
+function capture(){
+ fetch('/capture')
+ .then(()=>alert("📸 Image Captured"))
+}
+
+// 🚨 REAL-TIME ALERT SYSTEM
+setInterval(()=>{
+ fetch('/status')
+ .then(res=>res.json())
+ .then(data=>{
+
+    if(data.result.includes("Criminal") && data.result !== lastAlert){
+
+        lastAlert = data.result;
+
+        // 🔊 SOUND
+        let audio = new Audio("https://www.soundjay.com/buttons/beep-01a.mp3");
+        audio.play();
+
+        // 🚨 SHOW ALERT BOX
+        let box = document.getElementById("alertBox");
+        box.innerText = data.result;
+        box.style.display = "block";
+
+        // 📢 POPUP
+        alert(data.result);
+    }
+
+    if(!data.result.includes("Criminal")){
+        document.getElementById("alertBox").style.display = "none";
+    }
+
+ })
+}, 1500);
+
+</script>
+
+</body>
+</html>

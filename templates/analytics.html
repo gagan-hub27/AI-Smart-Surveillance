@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Analytics</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+    background: #0f172a;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+}
+
+/* NAV */
+.nav a {
+    margin: 10px;
+    color: #38bdf8;
+}
+
+/* STATS */
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+/* CARD */
+.card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+    width: 170px;
+    box-shadow: 0 0 15px rgba(0,255,100,0.1);
+}
+
+.card h2 {
+    margin: 0;
+    font-size: 28px;
+}
+
+/* CHART */
+.chart-box {
+    width: 500px;
+    margin: 30px auto;
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+/* TITLE */
+h1 {
+    margin-top: 20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>📊 Detection Analytics</h1>
+<p>Real-time AI surveillance insights</p>
+
+<div class="nav">
+    <a href="/">⬅ Back</a>
+    <a href="/dashboard">📁 Dashboard</a>
+    <a href="/logout">🚪 Logout</a>
+</div>
+
+<!-- 📊 STATS -->
+<div class="stats">
+    <div class="card">
+        <h2 id="safeCount">{{ counts.Safe }}</h2>
+        <p>Safe</p>
+    </div>
+    <div class="card">
+        <h2 id="criminalCount">{{ counts.Criminal }}</h2>
+        <p>Criminal</p>
+    </div>
+</div>
+
+<!-- PIE -->
+<div class="chart-box">
+    <canvas id="pieChart"></canvas>
+</div>
+
+<!-- BAR -->
+<div class="chart-box">
+    <canvas id="barChart"></canvas>
+</div>
+
+<!-- LINE (TREND) -->
+<div class="chart-box">
+    <canvas id="lineChart"></canvas>
+</div>
+
+<script>
+
+let safe = Number("{{ counts.Safe | default(0) }}");
+let criminal = Number("{{ counts.Criminal | default(0) }}");
+
+/* 🔥 PIE */
+const pieChart = new Chart(document.getElementById("pieChart"), {
+    type: 'doughnut',
+    data: {
+        labels: ["Safe", "Criminal"],
+        datasets: [{
+            data: [safe, criminal],
+            backgroundColor: ["#22c55e", "#ef4444"]
+        }]
+    }
+});
+
+/* 🔥 BAR */
+const barChart = new Chart(document.getElementById("barChart"), {
+    type: 'bar',
+    data: {
+        labels: ["Safe", "Criminal"],
+        datasets: [{
+            label: "Detections",
+            data: [safe, criminal],
+            backgroundColor: ["#22c55e", "#ef4444"]
+        }]
+    }
+});
+
+/* 🔥 LINE TREND */
+let timeLabels = [];
+let safeData = [];
+let criminalData = [];
+
+const lineChart = new Chart(document.getElementById("lineChart"), {
+    type: 'line',
+    data: {
+        labels: timeLabels,
+        datasets: [
+            {
+                label: "Safe",
+                data: safeData,
+                borderColor: "#22c55e",
+                fill: false
+            },
+            {
+                label: "Criminal",
+                data: criminalData,
+                borderColor: "#ef4444",
+                fill: false
+            }
+        ]
+    }
+});
+
+/* 🔄 REAL DATA UPDATE (NO FAKE COUNTING) */
+setInterval(()=>{
+    fetch('/analytics-data')
+    .then(res=>res.json())
+    .then(data=>{
+
+        safe = data.safe;
+        criminal = data.criminal;
+
+        // update UI
+        document.getElementById("safeCount").innerText = safe;
+        document.getElementById("criminalCount").innerText = criminal;
+
+        // update charts
+        pieChart.data.datasets[0].data = [safe, criminal];
+        pieChart.update();
+
+        barChart.data.datasets[0].data = [safe, criminal];
+        barChart.update();
+
+        // update line chart
+        let time = new Date().toLocaleTimeString();
+
+        timeLabels.push(time);
+        safeData.push(safe);
+        criminalData.push(criminal);
+
+        if(timeLabels.length > 10){
+            timeLabels.shift();
+            safeData.shift();
+            criminalData.shift();
+        }
+
+        lineChart.update();
+    });
+
+}, 4000);
+
+</script>
+
+</body>
+</html>

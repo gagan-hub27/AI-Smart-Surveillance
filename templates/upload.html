@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Face</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+body {
+    text-align: center;
+    background: #0f172a;
+    color: white;
+    font-family: Arial;
+}
+
+/* CARD */
+.container {
+    width: 400px;
+    margin: 60px auto;
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(0,255,100,0.2);
+}
+
+/* INPUT */
+input, select {
+    width: 90%;
+    padding: 12px;
+    margin: 10px;
+    border-radius: 8px;
+    border: none;
+    background: #0f172a;
+    color: white;
+}
+
+/* BUTTON */
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    background: #22c55e;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #16a34a;
+}
+
+/* PREVIEW */
+#preview {
+    margin-top: 15px;
+    width: 200px;
+    border-radius: 10px;
+    display: none;
+    border: 2px solid #22c55e;
+}
+
+/* DRAG AREA */
+.drop-area {
+    border: 2px dashed #22c55e;
+    padding: 20px;
+    margin: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.drop-area:hover {
+    background: rgba(34,197,94,0.1);
+}
+
+/* BACK LINK */
+a {
+    color: #38bdf8;
+    display: inline-block;
+    margin-top: 15px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>➕ Add New Face</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <input type="text" name="name" placeholder="👤 Enter Name" required>
+
+        <!-- 🔥 TYPE SELECT -->
+        <select name="type">
+            <option value="students">🎓 Student</option>
+            <option value="criminals">🚨 Criminal</option>
+        </select>
+
+        <!-- DRAG & DROP -->
+        <div class="drop-area" onclick="fileInput.click()"
+             ondragover="event.preventDefault()"
+             ondrop="dropFile(event)">
+            📂 Drag & Drop Image OR Click to Upload
+        </div>
+
+        <input type="file" name="image" id="fileInput" hidden required onchange="preview(event)">
+
+        <img id="preview">
+
+        <br>
+        <button type="submit">Upload</button>
+
+    </form>
+
+    <a href="/">⬅ Back to Dashboard</a>
+
+</div>
+
+<script>
+
+// PREVIEW IMAGE
+function preview(e){
+    let img = document.getElementById("preview");
+    img.src = URL.createObjectURL(e.target.files[0]);
+    img.style.display = "block";
+}
+
+// DRAG DROP
+function dropFile(e){
+    e.preventDefault();
+
+    let file = e.dataTransfer.files[0];
+    let input = document.getElementById("fileInput");
+
+    input.files = e.dataTransfer.files;
+
+    preview({ target: { files: [file] } });
+}
+
+// SUCCESS MESSAGE
+if(window.location.search.includes("success")){
+    alert("✅ Face Added Successfully!");
+}
+
+</script>
+
+</body>
+</html>

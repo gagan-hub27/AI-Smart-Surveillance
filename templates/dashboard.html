@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+body {
+    background: #0f172a;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+}
+
+/* NAV */
+.nav a {
+    margin: 10px;
+    color: #38bdf8;
+}
+
+/* STATS */
+.stats {
+    margin: 15px;
+    font-size: 18px;
+    color: #22c55e;
+}
+
+/* GALLERY */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+/* CARD */
+.card {
+    background: #1e293b;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,255,100,0.1);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(0,255,100,0.3);
+}
+
+/* IMAGE */
+.card img {
+    width: 100%;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* FILE NAME */
+.card p {
+    font-size: 12px;
+    margin-top: 8px;
+    color: #94a3b8;
+}
+
+/* DELETE BUTTON */
+.delete-btn {
+    margin-top: 5px;
+    background: red;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background: darkred;
+}
+
+/* EMPTY */
+.empty {
+    margin-top: 50px;
+    color: #94a3b8;
+}
+
+/* MODAL */
+#modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+}
+
+#modal img {
+    max-width: 80%;
+    margin-top: 5%;
+    border-radius: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>📊 Surveillance Dashboard</h1>
+
+<div class="nav">
+    <a href="/">⬅ Back</a>
+    <a href="/analytics">📈 Analytics</a>
+    <a href="/logout">🚪 Logout</a>
+</div>
+
+<!-- 🔥 STATS -->
+<div class="stats">
+    Total Captures: {{ images|length }}
+</div>
+
+{% if images|length == 0 %}
+    <p class="empty">📂 No captured images yet</p>
+{% else %}
+
+<div class="gallery">
+
+{% for img in images %}
+    <div class="card">
+
+        <!-- CLICK TO ZOOM -->
+        <img src="{{ url_for('static', filename='captures/' + img) }}"
+             onclick="openModal(this.src)">
+
+        <p>{{ img }}</p>
+
+        <button class="delete-btn"
+            onclick="deleteImage('{{ img }}')">
+            🗑 Delete
+        </button>
+
+    </div>
+{% endfor %}
+
+</div>
+
+{% endif %}
+
+<!-- 🔍 IMAGE MODAL -->
+<div id="modal" onclick="closeModal()">
+    <img id="modalImg">
+</div>
+
+<script>
+
+// 🔍 OPEN IMAGE
+function openModal(src){
+    document.getElementById("modal").style.display = "block";
+    document.getElementById("modalImg").src = src;
+}
+
+// ❌ CLOSE MODAL
+function closeModal(){
+    document.getElementById("modal").style.display = "none";
+}
+
+// 🗑 DELETE WITH CONFIRM
+function deleteImage(filename){
+    if(confirm("Delete this image?")){
+        fetch('/delete/' + filename)
+        .then(()=>location.reload());
+    }
+}
+
+</script>
+
+</body>
+</html>

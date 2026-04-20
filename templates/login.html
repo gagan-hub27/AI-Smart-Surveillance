@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    font-family: Arial;
+}
+
+/* LOGIN CARD */
+.login-box {
+    width: 350px;
+    background: #1e293b;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(0,255,100,0.2);
+    text-align: center;
+    transition: 0.3s;
+}
+
+.login-box:hover {
+    box-shadow: 0 0 40px rgba(0,255,100,0.4);
+}
+
+/* TITLE */
+.login-box h2 {
+    margin-bottom: 20px;
+    color: #22c55e;
+}
+
+/* INPUT WRAPPER */
+.input-box {
+    position: relative;
+}
+
+/* INPUTS */
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    background: #0f172a;
+    color: white;
+}
+
+/* SHOW PASSWORD ICON */
+.toggle {
+    position: absolute;
+    right: 10px;
+    top: 22px;
+    cursor: pointer;
+    color: #94a3b8;
+}
+
+/* BUTTON */
+.login-box button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #22c55e;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-box button:hover {
+    background: #16a34a;
+}
+
+/* LOADING */
+.loading {
+    display: none;
+    margin-top: 10px;
+    color: #22c55e;
+}
+
+/* ERROR */
+.error {
+    color: #ef4444;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* FOOTER */
+.footer {
+    margin-top: 15px;
+    font-size: 12px;
+    color: #94a3b8;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <h2>🔐 Smart Surveillance</h2>
+
+    <form method="POST" onsubmit="showLoading()">
+
+        <div class="input-box">
+            <input type="text" name="username" placeholder="👤 Username" required>
+        </div>
+
+        <div class="input-box">
+            <input type="password" id="password" name="password" placeholder="🔒 Password" required>
+            <span class="toggle" onclick="togglePassword()">👁️</span>
+        </div>
+
+        <button type="submit">Login</button>
+
+        <div class="loading" id="loading">⏳ Checking...</div>
+
+    </form>
+
+    {% if error %}
+        <p class="error">❌ Invalid Username or Password</p>
+    {% endif %}
+
+    <div class="footer">
+        AI Smart Surveillance System
+    </div>
+
+</div>
+
+<script>
+
+// 👁️ SHOW/HIDE PASSWORD
+function togglePassword(){
+    let pass = document.getElementById("password");
+    pass.type = pass.type === "password" ? "text" : "password";
+}
+
+// ⏳ LOADING EFFECT
+function showLoading(){
+    document.getElementById("loading").style.display = "block";
+}
+
+</script>
+
+</body>
+</html>

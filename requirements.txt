@@ -1,0 +1,6 @@
+flask
+opencv-python
+keras-facenet
+numpy
+face-recognition
+twilio

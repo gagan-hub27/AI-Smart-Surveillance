@@ -1,0 +1,240 @@
+/* 🌌 GLOBAL BACKGROUND */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: white;
+    text-align: center;
+}
+
+/* 🧾 TITLE */
+h1 {
+    margin-top: 20px;
+    font-size: 32px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(0,255,255,0.3);
+}
+
+/* 🎥 VIDEO */
+#video {
+    width: 720px;
+    max-width: 95%;
+    border-radius: 12px;
+    border: 3px solid cyan;
+    box-shadow: 0 0 25px rgba(0,255,255,0.5);
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+#video:hover {
+    box-shadow: 0 0 40px cyan;
+}
+
+/* 🔘 BUTTONS */
+button {
+    padding: 12px 20px;
+    margin: 10px;
+    background: linear-gradient(45deg, #06b6d4, #22d3ee);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 15px cyan;
+}
+
+/* 🔗 LINKS */
+a {
+    display: inline-block;
+    margin: 10px;
+    color: #38bdf8;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* 📦 CONTROL PANEL */
+.controls {
+    margin-top: 20px;
+}
+
+/* 📸 GALLERY */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+/* 🧩 CARD */
+.card {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(12px);
+    padding: 12px;
+    border-radius: 12px;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+.card:hover {
+    transform: translateY(-6px) scale(1.05);
+    box-shadow: 0 0 25px rgba(0,255,255,0.3);
+}
+
+/* 🖼️ IMAGE */
+.card img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+/* 📝 TEXT */
+.card p {
+    font-size: 12px;
+    margin-top: 5px;
+    color: #94a3b8;
+}
+
+/* 🔐 LOGIN BOX */
+.login-box {
+    width: 340px;
+    margin: 100px auto;
+    background: rgba(30, 41, 59, 0.85);
+    backdrop-filter: blur(15px);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(0,255,255,0.2);
+    transition: 0.3s;
+}
+
+.login-box:hover {
+    box-shadow: 0 0 40px rgba(0,255,255,0.4);
+}
+
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+    background: #0f172a;
+    color: white;
+}
+
+/* 🔴 LIVE INDICATOR */
+#live {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: red;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    box-shadow: 0 0 12px red;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.1); }
+}
+
+/* 🚨 ALERT TEXT */
+#alert {
+    color: #ef4444;
+    font-size: 24px;
+    margin-top: 15px;
+    animation: blink 1s infinite;
+}
+
+/* 🚨 ALERT BOX */
+#alertBox {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: red;
+    padding: 15px 25px;
+    border-radius: 10px;
+    font-size: 18px;
+    display: none;
+    box-shadow: 0 0 20px red;
+    animation: blink 1s infinite;
+}
+
+/* ✨ BLINK */
+@keyframes blink {
+    50% { opacity: 0.3; }
+}
+
+/* 🔍 MODAL */
+#modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+}
+
+#modal img {
+    max-width: 80%;
+    margin-top: 5%;
+    border-radius: 10px;
+    box-shadow: 0 0 25px white;
+}
+
+/* 📊 CARDS (ANALYTICS) */
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 15px;
+}
+
+.stats .card {
+    width: 150px;
+}
+
+/* 📈 CHART BOX */
+.chart-box {
+    width: 500px;
+    max-width: 90%;
+    margin: 25px auto;
+    background: rgba(30,41,59,0.8);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,255,255,0.2);
+}
+
+/* 📱 RESPONSIVE */
+@media (max-width: 768px) {
+
+    #video {
+        width: 100%;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    button {
+        width: 90%;
+    }
+
+    .login-box {
+        width: 90%;
+    }
+
+    .chart-box {
+        width: 95%;
+    }
+}
